@@ -5,7 +5,7 @@ AI coding agent. This package gives Gemini CLI, Codex, GitHub Copilot, Kiro, Cur
 Grok Build, Mistral Vibe, Claude Code and any agent that reads
 [Agent Skills](https://agentskills.io) two things:
 
-- **The XNS Relayer MCP server** ([`@xns-cloud/relayer-mcp@0.16.0`](https://github.com/xns-cloud/relayer-mcp)).
+- **The XNS Relayer MCP server** ([`@xns-cloud/relayer-mcp@0.17.0`](https://github.com/xns-cloud/relayer-mcp)).
   It checks the machine, starts the XNS Relayer (the small gateway that serves S3 on your
   machine) in Docker, takes you through creating the account and claiming the Relayer in your
   own browser, checks that a bucket works, makes S3 keys for the `xns` command line, and manages
@@ -62,7 +62,7 @@ Add the server to `.vscode/mcp.json` in your workspace, or to your user MCP conf
     "xns-relayer": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "@xns-cloud/relayer-mcp@0.16.0"]
+      "args": ["-y", "@xns-cloud/relayer-mcp@0.17.0"]
     }
   }
 }
@@ -79,7 +79,7 @@ Add the server to `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` (one
   "mcpServers": {
     "xns-relayer": {
       "command": "npx",
-      "args": ["-y", "@xns-cloud/relayer-mcp@0.16.0"]
+      "args": ["-y", "@xns-cloud/relayer-mcp@0.17.0"]
     }
   }
 }
@@ -126,7 +126,7 @@ Then run `/reload-plugins` in Vibe.
 npx skills add xns-cloud/xns-agent-plugin
 ```
 
-This adds the skills only. Add the MCP server with the `npx -y @xns-cloud/relayer-mcp@0.16.0`
+This adds the skills only. Add the MCP server with the `npx -y @xns-cloud/relayer-mcp@0.17.0`
 entry above in your agent's MCP settings, or use the plain commands the skills give.
 
 ## Plans
@@ -144,7 +144,7 @@ You choose the plan on xns.tech; the agent never chooses it for you. Current ter
 
 ## What the MCP server runs, sends and fetches
 
-- **Runs** with `npx -y @xns-cloud/relayer-mcp@0.16.0`, which downloads that exact version from
+- **Runs** with `npx -y @xns-cloud/relayer-mcp@0.17.0`, which downloads that exact version from
   the npm registry.
 - **Starts Docker containers** on your machine when you ask your agent to install the Relayer.
   It writes `docker-compose.yml` and `.env` to the install directory and pulls the Relayer and

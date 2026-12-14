@@ -37,7 +37,7 @@ entries already there:
   "mcpServers": {
     "xns-relayer": {
       "command": "npx",
-      "args": ["-y", "@xns-cloud/relayer-mcp@0.16.0"],
+      "args": ["-y", "@xns-cloud/relayer-mcp@0.17.0"],
       "disabled": false,
       "autoApprove": []
     }
