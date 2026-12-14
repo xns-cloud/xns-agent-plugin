@@ -140,20 +140,26 @@ aws s3api --endpoint-url "${XNS_ENDPOINT:?run the export first}" list-objects-v2
 ## rclone
 
 rclone reads a remote from environment variables, so nothing is written to its config file.
-In the same shell call as the export above:
+In the same shell call as the export above. The parentheses run it in a subshell, so a missing
+export stops the whole block instead of letting rclone run with no endpoint:
 
 ```bash
+(
+: "${XNS_ENDPOINT:?run the export first}"
 export RCLONE_CONFIG_XNS_TYPE=s3
 export RCLONE_CONFIG_XNS_PROVIDER=Other
-export RCLONE_CONFIG_XNS_ENDPOINT="${XNS_ENDPOINT:?run the export first}"
+export RCLONE_CONFIG_XNS_ENDPOINT="$XNS_ENDPOINT"
 export RCLONE_CONFIG_XNS_ACCESS_KEY_ID="$AWS_ACCESS_KEY_ID"
 export RCLONE_CONFIG_XNS_SECRET_ACCESS_KEY="$AWS_SECRET_ACCESS_KEY"
 rclone lsd xns:
 rclone copy ./dataset xns:my-bucket/dataset --progress
-rclone sync ./dataset xns:my-bucket/dataset --progress   # also deletes at the target: ask first
-rclone copy xns:my-bucket/dataset ./dataset
 rclone ls xns:my-bucket
+)
 ```
+
+`rclone sync ./dataset xns:my-bucket/dataset` copies only what changed and also deletes at the
+target what the source no longer has: ask first. `rclone copy xns:my-bucket/dataset ./dataset`
+downloads.
 
 For a saved remote instead, `rclone config create xns s3 provider=Other endpoint=<endpoint>
 access_key_id=<key> secret_access_key=<secret>` writes it to the rclone config file; have the

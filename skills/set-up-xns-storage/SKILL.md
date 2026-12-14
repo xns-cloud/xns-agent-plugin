@@ -124,11 +124,18 @@ Ask before each command that starts or changes something.
    access key and secret key are shown once. Then the user signs in the `xns` command line in
    their own terminal, not through the agent: `xns auth login` asks for the secret key without
    echo and saves the keys to `~/.xns/credentials`. The `unset` keeps it from saving an AWS
-   secret already set in the shell instead. After that, the agent can run the other commands.
+   secret already set in the shell instead.
 
    ```bash
    unset AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY
    xns auth login --endpoint http://localhost:9000 --access-key <access key>
+   ```
+
+   Then the agent makes a first bucket and a round trip, in one shell call. The `unset` comes
+   first again because the agent's shell is not the user's.
+
+   ```bash
+   unset AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY
    xns mb s3://my-first-bucket
    echo "hello XNS" > /tmp/hello.txt
    xns cp /tmp/hello.txt s3://my-first-bucket/
