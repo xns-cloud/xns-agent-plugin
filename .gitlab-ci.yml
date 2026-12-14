@@ -1,0 +1,19 @@
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_TAG
+
+test:
+  image: node:24
+  tags:
+    - scp-runner
+  variables:
+    # The history checks read every commit.
+    GIT_DEPTH: "0"
+  script:
+    - node --version
+    - npm ci --ignore-scripts --no-audit --no-fund
+    - npm test

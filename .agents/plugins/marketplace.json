@@ -1,0 +1,20 @@
+{
+  "name": "xns-agent-plugin",
+  "interface": {
+    "displayName": "XNS Cloud Storage"
+  },
+  "plugins": [
+    {
+      "name": "xns-cloud-storage",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

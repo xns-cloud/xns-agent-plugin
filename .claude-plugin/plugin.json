@@ -1,0 +1,15 @@
+{
+  "name": "xns-cloud-storage",
+  "version": "0.1.0",
+  "description": "XNS Storage for AI agents: set up the XNS Relayer, the gateway of XNS S3-compatible cloud object storage, and move data with the xns command line, the AWS CLI, rclone and boto3.",
+  "author": {
+    "name": "SCP Corp",
+    "email": "support@xns.tech",
+    "url": "https://xns.tech"
+  },
+  "homepage": "https://xns.tech/ai-agent-storage",
+  "repository": "https://github.com/xns-cloud/xns-agent-plugin",
+  "license": "Apache-2.0",
+  "icon": "./assets/logo-512.png",
+  "keywords": ["xns", "s3", "s3-compatible", "object-storage", "cloud-storage", "backup", "rag", "mcp"]
+}

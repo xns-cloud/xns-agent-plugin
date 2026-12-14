@@ -1,0 +1,26 @@
+{
+  "name": "xns-agent-plugin",
+  "owner": {
+    "name": "SCP Corp",
+    "email": "support@xns.tech"
+  },
+  "metadata": {
+    "description": "XNS Storage skills and MCP server for AI agents.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "xns-cloud-storage",
+      "source": "./",
+      "description": "XNS Storage for AI agents: set up the XNS Relayer, the gateway of XNS S3-compatible cloud object storage, and move data with the xns command line, the AWS CLI, rclone and boto3.",
+      "version": "0.1.0",
+      "author": {
+        "name": "SCP Corp"
+      },
+      "homepage": "https://xns.tech/ai-agent-storage",
+      "repository": "https://github.com/xns-cloud/xns-agent-plugin",
+      "license": "Apache-2.0",
+      "category": "storage"
+    }
+  ]
+}

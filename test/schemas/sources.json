@@ -1,0 +1,12 @@
+{
+  "fetched": "2026-12-14",
+  "note": "Published schemas, saved unchanged, that the manifests are checked against. Run CHECK_SCHEMAS_ONLINE=1 npm test to compare each with the copy at its source.",
+  "schemas": {
+    "agent-plugins-1.0.0-plugin.schema.json": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+    "agent-plugins-1.0.0-mcp.schema.json": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+    "claude-code-plugin-manifest.schema.json": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+    "claude-code-marketplace.schema.json": "https://json.schemastore.org/claude-code-marketplace.json",
+    "codex-plugin-manifest.schema.json": "https://json.schemastore.org/codex-plugin-manifest.json",
+    "gemini-cli-settings.schema.json": "https://raw.githubusercontent.com/google-gemini/gemini-cli/main/schemas/settings.schema.json"
+  }
+}

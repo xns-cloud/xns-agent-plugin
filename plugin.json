@@ -1,0 +1,51 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "xns-cloud-storage",
+  "version": "0.1.0",
+  "description": "XNS Storage for AI agents: set up the XNS Relayer, the gateway of XNS S3-compatible cloud object storage, and move data with the xns command line, the AWS CLI, rclone and boto3.",
+  "author": {
+    "name": "SCP Corp",
+    "email": "support@xns.tech",
+    "url": "https://xns.tech"
+  },
+  "homepage": "https://xns.tech/ai-agent-storage",
+  "repository": "https://github.com/xns-cloud/xns-agent-plugin",
+  "license": "Apache-2.0",
+  "keywords": [
+    "xns",
+    "s3",
+    "s3-compatible",
+    "object-storage",
+    "cloud-storage",
+    "backup",
+    "rag",
+    "ai-agents",
+    "mcp",
+    "agent-skills"
+  ],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/set-up-xns-storage/SKILL.md",
+      "requires_local_executor": true,
+      "interface": {
+        "displayName": "XNS Cloud Storage",
+        "shortDescription": "S3 cloud storage for agents",
+        "longDescription": "XNS Storage is S3-compatible cloud object storage from xns.tech. This plugin sets up the XNS Relayer, the small gateway that serves S3 on your machine, through the XNS Relayer MCP server: it checks Docker and the machine, starts the Relayer, walks you through creating the account and claiming the Relayer in your own browser, and checks that a bucket works. Then its skills move data with the xns command line, the AWS CLI, rclone, boto3 and restic, reading the keys from ~/.xns/credentials, and look after the Relayer: settings, restarts, backups of its configuration and updates. The MCP server needs Node.js 24 or newer; the Relayer needs Docker.",
+        "developerName": "SCP Corp",
+        "category": "Developer Tools",
+        "capabilities": ["Read", "Write"],
+        "websiteURL": "https://xns.tech/ai-agent-storage",
+        "privacyPolicyURL": "https://xns.tech/privacy-policy",
+        "termsOfServiceURL": "https://xns.tech/tos",
+        "defaultPrompt": [
+          "Set up XNS Storage on this machine.",
+          "Upload this folder to my XNS bucket.",
+          "Which XNS plan suits an AI agent's data?"
+        ],
+        "brandColor": "#2074EE",
+        "composerIcon": "./assets/logo-512.png",
+        "logo": "./assets/logo-512.png"
+      }
+    }
+  }
+}
