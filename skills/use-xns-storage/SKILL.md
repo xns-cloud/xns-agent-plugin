@@ -43,12 +43,23 @@ The `xns` command line, the `setup_cli_credentials` MCP tool and `xns auth login
 A profile may hold more fields than these. `active_profile` names the profile plain `xns`
 commands use. `xns auth status` shows the
 signed-in identity and the Relayer address without the secret. With no file yet, the user makes
-a key pair in the Relayer dashboard (Identity & Access, Users, Create User) and runs
-`xns auth login --endpoint http://localhost:9000 --access-key <access key>`, which asks for the
-secret key without echo and writes the file. Other tools take the same keys and endpoint.
+a key pair in the Relayer dashboard (Identity & Access, Users, Create User), then runs this in
+their own terminal, not through the agent, since it asks for the secret key:
 
-To hand the active profile to the AWS CLI, rclone or a program, export it in the current shell
-(set `XNS_PROFILE` first to pick another profile):
+```bash
+unset AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY
+xns auth login --endpoint http://localhost:9000 --access-key <access key>
+```
+
+It asks for the secret key without echo and writes the file. Clear the two AWS variables first:
+while `AWS_SECRET_ACCESS_KEY` is set, `xns auth login` saves that value instead of asking. Other
+tools take the same keys and endpoint.
+
+To hand the active profile to the AWS CLI, rclone or a program, export it in the shell that runs
+them (set `XNS_PROFILE` first to pick another profile). An agent's shell calls often start a
+fresh shell each time, so put the export and the commands that use it in one call; otherwise
+those tools fall back to any other AWS keys on the machine. The commands below stop with "run
+the export first" when it is missing.
 
 ```bash
 eval "$(python3 - <<'PY'
@@ -113,28 +124,28 @@ xns --profile xns-cli-2 ls                     # another profile in the keys fil
 
 ## AWS CLI
 
-After the export above, pass the endpoint on each command:
+In the same shell call as the export above, pass the endpoint on each command:
 
 ```bash
-aws s3 --endpoint-url "$XNS_ENDPOINT" ls
-aws s3 --endpoint-url "$XNS_ENDPOINT" mb s3://my-bucket
-aws s3 --endpoint-url "$XNS_ENDPOINT" cp ./report.pdf s3://my-bucket/
-aws s3 --endpoint-url "$XNS_ENDPOINT" cp ./dataset/ s3://my-bucket/dataset/ --recursive
-aws s3 --endpoint-url "$XNS_ENDPOINT" sync ./dataset/ s3://my-bucket/dataset/
-aws s3 --endpoint-url "$XNS_ENDPOINT" cp s3://my-bucket/report.pdf ./
-aws s3 --endpoint-url "$XNS_ENDPOINT" presign s3://my-bucket/report.pdf --expires-in 86400
-aws s3api --endpoint-url "$XNS_ENDPOINT" list-objects-v2 --bucket my-bucket --prefix dataset/
+aws s3 --endpoint-url "${XNS_ENDPOINT:?run the export first}" ls
+aws s3 --endpoint-url "${XNS_ENDPOINT:?run the export first}" mb s3://my-bucket
+aws s3 --endpoint-url "${XNS_ENDPOINT:?run the export first}" cp ./report.pdf s3://my-bucket/
+aws s3 --endpoint-url "${XNS_ENDPOINT:?run the export first}" cp ./dataset/ s3://my-bucket/dataset/ --recursive
+aws s3 --endpoint-url "${XNS_ENDPOINT:?run the export first}" sync ./dataset/ s3://my-bucket/dataset/
+aws s3 --endpoint-url "${XNS_ENDPOINT:?run the export first}" cp s3://my-bucket/report.pdf ./
+aws s3 --endpoint-url "${XNS_ENDPOINT:?run the export first}" presign s3://my-bucket/report.pdf --expires-in 86400
+aws s3api --endpoint-url "${XNS_ENDPOINT:?run the export first}" list-objects-v2 --bucket my-bucket --prefix dataset/
 ```
 
 ## rclone
 
 rclone reads a remote from environment variables, so nothing is written to its config file.
-After the export above:
+In the same shell call as the export above:
 
 ```bash
 export RCLONE_CONFIG_XNS_TYPE=s3
 export RCLONE_CONFIG_XNS_PROVIDER=Other
-export RCLONE_CONFIG_XNS_ENDPOINT="$XNS_ENDPOINT"
+export RCLONE_CONFIG_XNS_ENDPOINT="${XNS_ENDPOINT:?run the export first}"
 export RCLONE_CONFIG_XNS_ACCESS_KEY_ID="$AWS_ACCESS_KEY_ID"
 export RCLONE_CONFIG_XNS_SECRET_ACCESS_KEY="$AWS_SECRET_ACCESS_KEY"
 rclone lsd xns:
@@ -181,10 +192,10 @@ For LangChain document loaders and stores, the `langchain-xns` package
 
 ## restic
 
-After the export above:
+In the same shell call as the export above:
 
 ```bash
-export RESTIC_REPOSITORY="s3:$XNS_ENDPOINT/my-backups"
+export RESTIC_REPOSITORY="s3:${XNS_ENDPOINT:?run the export first}/my-backups"
 export RESTIC_PASSWORD_FILE=~/.config/restic-password   # the user keeps this file
 restic init
 restic backup ~/Documents

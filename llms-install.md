@@ -62,8 +62,9 @@ their Relayer, and sign in to the Relayer dashboard. Passwords, card numbers and
 stay with the user.
 
 Once the Relayer is claimed, the `setup_cli_credentials` tool makes an S3 key pair and writes it
-to `~/.xns/credentials`, readable by the user only. The `xns` command line, the AWS CLI, rclone
-and boto3 read the keys from there; the user never pastes a secret key into the chat.
+to `~/.xns/credentials`, readable by the user only. The `xns` command line reads the keys from
+there; the `use-xns-storage` skill in this repository shows how to hand the same keys to the AWS
+CLI, rclone and boto3. The user never pastes a secret key into the chat.
 
 ## Plans
 

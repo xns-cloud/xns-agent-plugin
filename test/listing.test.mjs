@@ -4,13 +4,15 @@
 // run the price and barred-word scans over more files.
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
+import { readFileSync, readdirSync, existsSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const read = (p) => readFileSync(path.join(ROOT, p), 'utf8');
+// Line endings are normalized so a checkout with CRLF reads the same as one with LF.
+const read = (p) => readFileSync(path.join(ROOT, p), 'utf8').replace(/\r\n/g, '\n');
 const json = (p) => JSON.parse(read(p));
 const git = (...args) => execFileSync('git', ['-C', ROOT, ...args], { encoding: 'utf8', maxBuffer: 1 << 28 });
 const flat = (s) => s.replace(/\s+/g, ' ');
@@ -34,7 +36,7 @@ const SET_UP = 'skills/set-up-xns-storage/SKILL.md';
 
 const extraFiles = () =>
   (process.env.EXTRA_FILES ?? '').split(new RegExp(`[\\n${path.delimiter}]`)).map((s) => s.trim()).filter(Boolean);
-const absRead = (p) => readFileSync(path.resolve(p), 'utf8');
+const absRead = (p) => readFileSync(path.resolve(p), 'utf8').replace(/\r\n/g, '\n');
 
 // Every text file this package ships: tracked or new, not the tests, not images.
 const shippedText = () =>
@@ -170,6 +172,8 @@ describe('wording', () => {
     const history = git('log', '-p', '-m', '--format=%H%n%an <%ae>%n%cn <%ce>%n%B', 'HEAD');
     assert.ok(!ipRe.test(history), 'history: private address');
     for (const re of tokenRes) assert.ok(!re.test(history), `history: key pattern ${re.source.slice(0, 6)}`);
+    // Public repo: every commit carries the company identity. The GitLab project merges by
+    // fast-forward with squash turned off, so merging adds no commit under a person's name.
     const people = git('log', '--format=%an <%ae>|%cn <%ce>', 'HEAD').split('\n').filter(Boolean);
     for (const p of people) assert.equal(p, 'SCP Corp <noreply@xns.tech>|SCP Corp <noreply@xns.tech>', `commit identity ${p}`);
   });
@@ -227,9 +231,39 @@ describe('skills', () => {
     ]) {
       assert.ok(use.includes(s), `use skill lacks ${s}`);
     }
-    // The export script must parse as the file the CLI writes.
-    const script = /<<'PY'\n([\s\S]*?)\nPY/.exec(use)[1];
-    assert.ok(script.includes('creds["profiles"][') && script.includes('creds["active_profile"]'));
+  });
+
+  // Runs the skill's export block, as written, against a keys file in the layout the CLI
+  // writes, with a secret that needs shell quoting.
+  test('the export block reads the keys file and exports the active or named profile', (t) => {
+    if (spawnSync('python3', ['--version']).status !== 0) return t.skip('python3 not installed');
+    const use = read('skills/use-xns-storage/SKILL.md');
+    const block = /```bash\n(eval "\$\(python3 - <<'PY'\n[\s\S]*?\nPY\n\)")\n```/.exec(use);
+    assert.ok(block, 'export block not found');
+    const home = mkdtempSync(path.join(tmpdir(), 'xns-export-'));
+    try {
+      mkdirSync(path.join(home, '.xns'));
+      const secret = `s3cr'et $X "q"`;
+      writeFileSync(path.join(home, '.xns', 'credentials'), JSON.stringify({
+        version: 1,
+        active_profile: 'default',
+        profiles: {
+          default: { endpoint: 'http://localhost:9000', access_key_id: 'AK1', secret_access_key: secret, cost_center_id: 'c' },
+          other: { endpoint: 'http://localhost:9001', access_key_id: 'AK2', secret_access_key: 'two' },
+        },
+      }));
+      const run = (extra) => {
+        const r = spawnSync('bash', ['-c', `${block[1]}\nprintf '%s\\n' "$AWS_ACCESS_KEY_ID" "$AWS_SECRET_ACCESS_KEY" "$XNS_ENDPOINT" "$AWS_DEFAULT_REGION"`], {
+          encoding: 'utf8', env: { PATH: process.env.PATH, HOME: home, ...extra },
+        });
+        assert.equal(r.status, 0, r.stderr);
+        return r.stdout.split('\n').slice(0, 4);
+      };
+      assert.deepEqual(run({}), ['AK1', secret, 'http://localhost:9000', 'us-east-1']);
+      assert.deepEqual(run({ XNS_PROFILE: 'other' }), ['AK2', 'two', 'http://localhost:9001', 'us-east-1']);
+    } finally {
+      rmSync(home, { recursive: true, force: true });
+    }
   });
 
   test('skills name only tools the pinned MCP server registers', () => {

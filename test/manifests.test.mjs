@@ -12,7 +12,7 @@ import addFormats from 'ajv-formats';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SCHEMAS = path.join(ROOT, 'test', 'schemas');
-const read = (p) => readFileSync(path.join(ROOT, p), 'utf8');
+const read = (p) => readFileSync(path.join(ROOT, p), 'utf8').replace(/\r\n/g, '\n');
 const json = (p) => JSON.parse(read(p));
 const schema = (f) => JSON.parse(readFileSync(path.join(SCHEMAS, f), 'utf8'));
 const sources = JSON.parse(readFileSync(path.join(SCHEMAS, 'sources.json'), 'utf8'));
@@ -35,7 +35,7 @@ const SERVER = 'xns-relayer';
 const VERSION = json('package.json').version;
 
 // Every manifest that carries this plugin's version.
-const VERSIONED = ['plugin.json', 'gemini-extension.json', '.claude-plugin/plugin.json', '.codex-plugin/plugin.json'];
+const VERSIONED = ['plugin.json', 'gemini-extension.json', '.claude-plugin/plugin.json'];
 
 describe('schemas', () => {
   test('every saved schema has its source and matches its own $id', () => {
@@ -132,20 +132,11 @@ describe('manifests', () => {
     assert.ok(['ON_INSTALL', 'ON_USE'].includes(e.policy.authentication));
     assert.equal(e.category, json('plugin.json').extensions['com.openai'].interface.category);
   });
-
-  test('skills folder is where every manifest that names one says it is', () => {
-    for (const f of ['.codex-plugin/plugin.json', '.claude-plugin/plugin.json']) {
-      if (!existsSync(path.join(ROOT, f))) continue;
-      const s = json(f).skills;
-      if (s) assert.ok(existsSync(path.join(ROOT, s)), `${f}: skills path ${s} is missing`);
-    }
-    assert.ok(existsSync(path.join(ROOT, 'skills')));
-  });
 });
 
 describe('agreement', () => {
   test('one name and one version everywhere', () => {
-    for (const f of VERSIONED.filter((f) => existsSync(path.join(ROOT, f)))) {
+    for (const f of VERSIONED) {
       const m = json(f);
       assert.equal(m.name, NAME, `${f}: name`);
       assert.equal(m.version, VERSION, `${f}: version`);

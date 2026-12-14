@@ -53,7 +53,10 @@ If `docker compose ps` names the Relayer service differently, use that name.
   To go back: `cp docker-compose.yml.previous docker-compose.yml && docker compose up -d`.
 - **Other ports**: set `UI_PORT`, `S3_PORT` and `S3_TLS_PORT` in `.env`, then
   `docker compose up -d`. S3 tools then need the new S3 port in their endpoint, and
-  `~/.xns/credentials` too (`xns auth login --endpoint http://localhost:<port> --access-key <key>`).
+  `~/.xns/credentials` too: the user runs, in their own terminal,
+  `unset AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY` and then
+  `xns auth login --endpoint http://localhost:<port> --access-key <key>`, which asks for the
+  secret key.
 - **HTTPS for S3** on port 9443: set up a certificate in the dashboard, either automatic or
   one the user brings.
 - **Keys**: the dashboard's Identity & Access, Users, Create User makes a key pair. The secret is

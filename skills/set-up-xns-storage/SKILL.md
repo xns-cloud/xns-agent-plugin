@@ -88,9 +88,9 @@ Run the stages in this order. Read every line of each result.
    file the `xns` command line and the `use-xns-storage` skill read. It takes nothing pasted by
    the user. Profiles that hold keys are kept: when `default` already holds keys, the new ones
    go in a new profile. Give the user the `xns` command from the reply. It writes S3 port 9000
-   into the profile; if the Relayer serves S3 on another port, run
-   `xns auth login --endpoint http://localhost:<port> --access-key <key>` instead, with keys
-   made in the dashboard.
+   into the profile; if the Relayer serves S3 on another port, the user makes keys in the
+   dashboard and signs in the `xns` command line themselves, as in step 5 of path B, with that
+   port.
 8. **Choose where the data lives**, optional: `get_host_tags`, then `configure_vpd`. Use
    `dry_run: true` first and show how many hosts match before the user decides.
 
@@ -100,8 +100,9 @@ Ask before each command that starts or changes something.
 
 1. **Docker**: `docker --version` and `docker compose version` both print a version.
 2. **Account**: the user creates it at https://xns.tech/signup and clicks the link in the
-   verification email. With the `xns` command line installed, `xns register --endpoint https://console.xns.tech --email <email> --first-name <first> --last-name <last>`
-   does the same; it asks for the password itself, without echo.
+   verification email. With the `xns` command line installed, the user can instead run
+   `xns register --endpoint https://console.xns.tech --email <email> --first-name <first> --last-name <last>`
+   in their own terminal, not through the agent: it asks for the password without echo.
 3. **Start the Relayer** with the released compose file and settings file:
 
    ```bash
@@ -120,10 +121,13 @@ Ask before each command that starts or changes something.
    any device signed in to XNS and confirms. The link lasts 15 minutes; the panel gives a new
    one. When the panel closes, the Relayer is claimed and storage starts within a minute.
 5. **Keys and a first bucket**: in the dashboard, Identity & Access, Users, Create User. The
-   access key and secret key are shown once. Then the user signs in the `xns` command line
-   (it asks for the secret key without echo and saves the keys to `~/.xns/credentials`):
+   access key and secret key are shown once. Then the user signs in the `xns` command line in
+   their own terminal, not through the agent: `xns auth login` asks for the secret key without
+   echo and saves the keys to `~/.xns/credentials`. The `unset` keeps it from saving an AWS
+   secret already set in the shell instead. After that, the agent can run the other commands.
 
    ```bash
+   unset AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY
    xns auth login --endpoint http://localhost:9000 --access-key <access key>
    xns mb s3://my-first-bucket
    echo "hello XNS" > /tmp/hello.txt
