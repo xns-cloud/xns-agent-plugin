@@ -1,6 +1,6 @@
 {
   "name": "xns-agent-plugin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "XNS Storage skills and MCP server for AI agents. This file only runs the repository's checks; nothing here is published to npm.",
   "license": "Apache-2.0",

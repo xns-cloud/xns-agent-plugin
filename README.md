@@ -1,9 +1,9 @@
 # XNS Cloud Storage for AI agents
 
-S3-compatible cloud object storage from [xns.tech](https://xns.tech), set up and used by your
-AI coding agent. This package gives Gemini CLI, Codex, GitHub Copilot, Kiro, Cursor, Cline,
-Grok Build, Mistral Vibe, Claude Code and any agent that reads
-[Agent Skills](https://agentskills.io) two things:
+Cloud storage for AI and agentic systems from [xns.tech](https://xns.tech). It is S3-compatible,
+and your AI coding agent sets it up and uses it. On XNS Flow, every read is free. This package
+gives Gemini CLI, Codex, GitHub Copilot, Kiro, Cursor, Cline, Grok Build, Mistral Vibe, Claude
+Code and any agent that reads [Agent Skills](https://agentskills.io) two things:
 
 - **The XNS Relayer MCP server** ([`@xns-cloud/relayer-mcp@0.17.0`](https://github.com/xns-cloud/relayer-mcp)).
   It checks the machine, starts the XNS Relayer (the small gateway that serves S3 on your

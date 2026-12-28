@@ -1,8 +1,8 @@
 # XNS Cloud Storage
 
-XNS Storage is S3-compatible cloud object storage from xns.tech. A small gateway, the XNS
-Relayer, runs in Docker on the user's machine, serves S3 there, and stores the data across the
-XNS network of independent storage hosts. Any S3 tool works with it.
+XNS Storage is cloud storage for AI and agentic systems from xns.tech, and it is S3-compatible. A
+small gateway, the XNS Relayer, runs in Docker on the user's machine, serves S3 there, and stores
+the data across the XNS network of independent storage hosts. Any S3 tool works with it.
 
 This extension adds the XNS Relayer MCP server (`xns-relayer`) and three skills:
 

@@ -1,11 +1,12 @@
 ---
 name: set-up-xns-storage
-description: Set up XNS Storage, the S3-compatible cloud object storage service from XNS, from an empty machine to a first working bucket. Covers the two XNS plans, creating the account, starting the XNS Relayer gateway in Docker, claiming it, checking that storage works and then choosing where the data lives. Runs the XNS Relayer MCP tools when they are loaded and gives the exact commands when they are not. Use when the user asks what XNS Storage is, which XNS plan to pick, whether XNS fits AI agents, RAG, backups or archives, or asks to set up XNS Storage or an XNS Relayer.
+description: Set up XNS Storage, S3-compatible cloud storage for AI and agentic systems from XNS, from an empty machine to a first working bucket. Covers the two XNS plans, creating the account, starting the XNS Relayer gateway in Docker, claiming it, checking that storage works and then choosing where the data lives. Runs the XNS Relayer MCP tools when they are loaded and gives the exact commands when they are not. Use when the user asks what XNS Storage is, which XNS plan to pick, whether XNS fits AI agents, RAG, backups or archives, or asks to set up XNS Storage or an XNS Relayer.
 ---
 
 # Set up XNS Storage
 
-XNS Storage is S3-compatible cloud object storage from xns.tech. The user runs a small gateway,
+XNS Storage is cloud storage for AI and agentic systems from xns.tech, and it is S3-compatible.
+Backups and archives run on it too. The user runs a small gateway,
 the **Relayer**, in Docker on a machine they control. The Relayer speaks S3 on that machine and
 spreads the data across the XNS network of independent storage hosts, which the user can choose
 by region or durability. Any S3 tool works with it: the `xns` command line, the AWS CLI, boto3,

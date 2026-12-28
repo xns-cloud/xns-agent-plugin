@@ -1,8 +1,8 @@
 # Installing the XNS Relayer MCP server
 
 These steps are for an AI agent, such as Cline, that installs the XNS Relayer MCP server for a
-user. The server sets up and manages an XNS Relayer, the gateway of XNS Storage, the
-S3-compatible cloud object storage service from xns.tech. It needs no API key and no
+user. The server sets up and manages an XNS Relayer, the gateway of XNS Storage,
+S3-compatible cloud storage for AI and agentic systems from xns.tech. It needs no API key and no
 environment variables at install time.
 
 ## 1. Check Node.js 24 or newer
