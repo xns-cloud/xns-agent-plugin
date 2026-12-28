@@ -4,6 +4,8 @@
 
 - The listings, README and set-up skill open with what XNS is for: cloud storage for AI and
   agentic systems.
+- The plans go by their names, XNS Flow and XNS Hold, and the Hold line says how much you can
+  download free each month.
 
 ## 0.1.0
 

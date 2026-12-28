@@ -2,7 +2,7 @@
 
 XNS Storage is cloud storage for AI and agentic systems from xns.tech, and it is S3-compatible. A
 small gateway, the XNS Relayer, runs in Docker on the user's machine, serves S3 there, and stores
-the data across the XNS network of independent storage hosts. Any S3 tool works with it.
+the data across the XNS network of independent storage hosts. Any S3 tool works with it. Backups and archives run on it too.
 
 This extension adds the XNS Relayer MCP server (`xns-relayer`) and three skills:
 
@@ -27,11 +27,11 @@ Load the matching skill before you act on an XNS request.
 
 ## Plans
 
-- The $12 plan: $12.00 per TB per month (1 TB = 1024 GB). Unlimited downloads. No request fees. 30-day minimum retention, no early-delete fee.
+- XNS Flow: $12.00 per TB per month (1 TB = 1024 GB). Unlimited downloads. No request fees. 30-day minimum retention, no early-delete fee.
   Downloads are unlimited for ordinary use. If one account's traffic ever puts service to other customers at risk, we'll contact you and may limit it.
-- The $6 plan: $6.00 per TB per month (1 TB = 1024 GB), with a 100 GB free tier for new accounts. 30-day minimum retention, no early-delete fee.
+- XNS Hold: $6.00 per TB per month (1 TB = 1024 GB), with a 100 GB free tier for new accounts. Downloads are free up to the amount you store, each month. 30-day minimum retention, no early-delete fee.
 
-Choose the $6 plan for backups, archives and trying XNS out. Choose the $12 plan for data you read often, such as AI agents and RAG.
+Choose XNS Flow for data you read often, such as AI agents and RAG. Choose XNS Hold for backups, archives and trying XNS out.
 
 Current terms: https://xns.tech/pricing
 

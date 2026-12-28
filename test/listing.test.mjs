@@ -18,16 +18,14 @@ const git = (...args) => execFileSync('git', ['-C', ROOT, ...args], { encoding: 
 const flat = (s) => s.replace(/\s+/g, ' ');
 
 // The price lines, word for word. Every surface that names a price uses one of these.
-export const PRICE = 'The $12 plan: $12.00 per TB per month (1 TB = 1024 GB). Unlimited downloads. No request fees. 30-day minimum retention, no early-delete fee.';
+export const PRICE = 'XNS Flow: $12.00 per TB per month (1 TB = 1024 GB). Unlimited downloads. No request fees. 30-day minimum retention, no early-delete fee.';
 export const FAIR_USE = "Downloads are unlimited for ordinary use. If one account's traffic ever puts service to other customers at risk, we'll contact you and may limit it.";
-export const SIX_PRICE = 'The $6 plan: $6.00 per TB per month (1 TB = 1024 GB), with a 100 GB free tier for new accounts. 30-day minimum retention, no early-delete fee.';
-export const CHOICE = 'Choose the $6 plan for backups, archives and trying XNS out. Choose the $12 plan for data you read often, such as AI agents and RAG.';
+export const SIX_PRICE = 'XNS Hold: $6.00 per TB per month (1 TB = 1024 GB), with a 100 GB free tier for new accounts. Downloads are free up to the amount you store, each month. 30-day minimum retention, no early-delete fee.';
+export const CHOICE = 'Choose XNS Flow for data you read often, such as AI agents and RAG. Choose XNS Hold for backups, archives and trying XNS out.';
 // Skills write amounts with USD: in a skill, a dollar sign and a digit reads as an argument
 // placeholder in some agents.
-export const SKILL_TWELVE = "**USD 12 plan**: USD 12.00 per TB per month (1 TB = 1024 GB). Unlimited egress, with no fee for reading the data back. No request fees. 30-day minimum retention, no early-delete fee. Egress is unlimited for ordinary use; if one account's traffic ever puts service to other customers at risk, XNS contacts the customer and may limit it.";
-export const SKILL_SIX = '**USD 6 plan**: USD 6.00 per TB per month (1 TB = 1024 GB), with a 100 GB free tier for new accounts. 30-day minimum retention, no early-delete fee. For backups, archives and trying XNS out.';
-const PLAN_NAMES = ['$6 plan', '$12 plan'];
-const SKILL_PLAN_NAMES = ['USD 6 plan', 'USD 12 plan'];
+export const SKILL_TWELVE = "**XNS Flow**: USD 12.00 per TB per month (1 TB = 1024 GB). Unlimited egress, with no fee for reading the data back. No request fees. 30-day minimum retention, no early-delete fee. Egress is unlimited for ordinary use; if one account's traffic ever puts service to other customers at risk, XNS contacts the customer and may limit it.";
+export const SKILL_SIX = '**XNS Hold**: USD 6.00 per TB per month (1 TB = 1024 GB), with a 100 GB free tier for new accounts. Downloads are free up to the amount stored, each month. 30-day minimum retention, no early-delete fee. For backups, archives and trying XNS out.';
 
 const SKILLS_DIR = 'skills';
 const skillFolders = () => readdirSync(path.join(ROOT, SKILLS_DIR), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
@@ -66,22 +64,22 @@ const frontmatter = (text) => {
 };
 
 describe('prices', () => {
-  test('README leads with the $12 plan, then the $6 plan, with every term', () => {
+  test('README leads with XNS Flow, then XNS Hold, with every term', () => {
     const readme = flat(read('README.md'));
     const twelve = readme.indexOf(`${PRICE} ${FAIR_USE}`);
     const six = readme.indexOf(SIX_PRICE);
-    assert.ok(twelve >= 0, 'README: the whole $12 price line and fair-use sentence are missing');
-    assert.ok(six >= 0, 'README: the whole $6 price line is missing');
-    assert.ok(twelve < six, 'README: the $6 plan comes before the $12 plan');
+    assert.ok(twelve >= 0, 'README: the whole XNS Flow price line and fair-use sentence are missing');
+    assert.ok(six >= 0, 'README: the whole XNS Hold price line is missing');
+    assert.ok(twelve < six, 'README: XNS Hold comes before XNS Flow');
     assert.ok(readme.includes(CHOICE), 'README: which plan suits whom is missing');
   });
 
-  test('every dollar amount is a plan name or sits inside a whole price line', () => {
+  test('every dollar amount sits inside a whole price line', () => {
     for (const [f, raw] of shippedText()) {
       const text = flat(raw);
       const spans = spansOf(text, [PRICE, SIX_PRICE, CHOICE]);
       for (const m of text.matchAll(/\$\d/g)) {
-        const ok = PLAN_NAMES.some((n) => text.startsWith(n, m.index)) || spans.some(([a, b]) => m.index >= a && m.index < b);
+        const ok = spans.some(([a, b]) => m.index >= a && m.index < b);
         assert.ok(ok, `${f}: price outside a whole price line: "${text.slice(m.index, m.index + 50)}"`);
       }
     }
@@ -95,13 +93,13 @@ describe('prices', () => {
     }
   });
 
-  test('skills write amounts with USD, inside whole price lines, $12 plan first', () => {
+  test('skills write amounts with USD, inside whole price lines, XNS Flow first', () => {
     for (const f of skillFiles()) {
       const text = flat(read(f));
       assert.ok(!/\$\d/.test(text), `${f}: a dollar sign and a digit`);
       const spans = spansOf(text, [SKILL_TWELVE, SKILL_SIX]);
       for (const m of text.matchAll(/USD\s*\d/g)) {
-        const ok = SKILL_PLAN_NAMES.some((n) => text.startsWith(n, m.index)) || spans.some(([a, b]) => m.index >= a && m.index < b);
+        const ok = spans.some(([a, b]) => m.index >= a && m.index < b);
         assert.ok(ok, `${f}: amount outside a whole price line: "${text.slice(m.index, m.index + 50)}"`);
       }
     }
@@ -109,7 +107,7 @@ describe('prices', () => {
     const twelve = plans.indexOf(SKILL_TWELVE);
     const six = plans.indexOf(SKILL_SIX);
     assert.ok(twelve >= 0 && six >= 0, `${SET_UP}: a plan line is missing or reworded`);
-    assert.ok(twelve < six, `${SET_UP}: the USD 6 plan comes first`);
+    assert.ok(twelve < six, `${SET_UP}: XNS Hold comes first`);
     assert.ok(plans.includes('Never choose a plan for them.'), `${SET_UP}: may choose a plan for the user`);
     assert.ok(plans.includes('https://xns.tech/pricing'), `${SET_UP}: no pricing page`);
   });

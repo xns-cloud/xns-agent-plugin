@@ -1,9 +1,10 @@
 # XNS Cloud Storage for AI agents
 
 Cloud storage for AI and agentic systems from [xns.tech](https://xns.tech). It is S3-compatible,
-and your AI coding agent sets it up and uses it. On XNS Flow, every read is free. This package
-gives Gemini CLI, Codex, GitHub Copilot, Kiro, Cursor, Cline, Grok Build, Mistral Vibe, Claude
-Code and any agent that reads [Agent Skills](https://agentskills.io) two things:
+and your AI coding agent sets it up and uses it. On XNS Flow, every read is free. Backups and
+archives run on XNS too. This package gives Gemini CLI, Codex, GitHub Copilot, Kiro, Cursor,
+Cline, Grok Build, Mistral Vibe, Claude Code and any agent that reads [Agent
+Skills](https://agentskills.io) two things:
 
 - **The XNS Relayer MCP server** ([`@xns-cloud/relayer-mcp@0.17.0`](https://github.com/xns-cloud/relayer-mcp)).
   It checks the machine, starts the XNS Relayer (the small gateway that serves S3 on your
@@ -131,12 +132,12 @@ entry above in your agent's MCP settings, or use the plain commands the skills g
 
 ## Plans
 
-The $12 plan: $12.00 per TB per month (1 TB = 1024 GB). Unlimited downloads. No request fees. 30-day minimum retention, no early-delete fee.
+XNS Flow: $12.00 per TB per month (1 TB = 1024 GB). Unlimited downloads. No request fees. 30-day minimum retention, no early-delete fee.
 Downloads are unlimited for ordinary use. If one account's traffic ever puts service to other customers at risk, we'll contact you and may limit it.
 
-The $6 plan: $6.00 per TB per month (1 TB = 1024 GB), with a 100 GB free tier for new accounts. 30-day minimum retention, no early-delete fee.
+XNS Hold: $6.00 per TB per month (1 TB = 1024 GB), with a 100 GB free tier for new accounts. Downloads are free up to the amount you store, each month. 30-day minimum retention, no early-delete fee.
 
-Choose the $6 plan for backups, archives and trying XNS out. Choose the $12 plan for data you read often, such as AI agents and RAG.
+Choose XNS Flow for data you read often, such as AI agents and RAG. Choose XNS Hold for backups, archives and trying XNS out.
 
 You choose the plan on xns.tech; the agent never chooses it for you. Current terms:
 [xns.tech/pricing](https://xns.tech/pricing). More on storage for agents:

@@ -30,10 +30,10 @@ rclone, restic and backup software.
 XNS has two plans. Give both, in a line each, when the user asks about them and before they
 create an account. Wait for the user to choose.
 
-- **USD 12 plan**: USD 12.00 per TB per month (1 TB = 1024 GB). Unlimited egress, with no fee for reading the data back. No request fees. 30-day minimum retention, no early-delete fee. Egress is unlimited for ordinary use; if one account's traffic ever puts service to other customers at risk, XNS contacts the customer and may limit it.
+- **XNS Flow**: USD 12.00 per TB per month (1 TB = 1024 GB). Unlimited egress, with no fee for reading the data back. No request fees. 30-day minimum retention, no early-delete fee. Egress is unlimited for ordinary use; if one account's traffic ever puts service to other customers at risk, XNS contacts the customer and may limit it.
   This plan has no free tier, so the claim page asks for a card. It is the plan for AI agents,
   RAG and any data read often.
-- **USD 6 plan**: USD 6.00 per TB per month (1 TB = 1024 GB), with a 100 GB free tier for new accounts. 30-day minimum retention, no early-delete fee. For backups, archives and trying XNS out.
+- **XNS Hold**: USD 6.00 per TB per month (1 TB = 1024 GB), with a 100 GB free tier for new accounts. Downloads are free up to the amount stored, each month. 30-day minimum retention, no early-delete fee. For backups, archives and trying XNS out.
 
 The pricing page, https://xns.tech/pricing, holds the current terms. If the user reports
 different terms from that page, the page is right.
@@ -62,8 +62,8 @@ Run the stages in this order. Read every line of each result.
    that machine.
 2. **Create the account**: skip this stage for a user who already has an account. Unless the
    user has already said, ask which plan they want and wait for the answer. Then run
-   `start_registration` with the plan they picked, `plan: "twelve"` for the USD 12 plan or
-   `plan: "six"` for the USD 6 plan. Pass on the `plan_note` in the reply, then give them the
+   `start_registration` with the plan they picked, `plan: "twelve"` for XNS Flow or
+   `plan: "six"` for XNS Hold. Pass on the `plan_note` in the reply, then give them the
    sign-up link. Then `check_email_verified`: poll while they click the verification link.
 3. **Start the Relayer**: `install_relayer`, with `ui_port` and `s3_port` when 8888 or 9000 is
    taken. It brings up the released Relayer and its monitoring in Docker, for a machine with no
@@ -182,7 +182,7 @@ it.
 
 The plan choice does not change an account the user already has. Adding a card to a free tier
 account moves it to the free tier that can bill for use past the free amount, not to the
-USD 12 plan: tell the user so before they add one.
+XNS Flow: tell the user so before they add one.
 
 ## When something fails
 
